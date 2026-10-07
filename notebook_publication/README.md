@@ -1,10 +1,14 @@
 # Publication notebooks
 
-For Figure 4 and Supplementary Figures S10–S13, see [the Figure 4 execution guide](04_figure4_readme.md) and `04_figure4_apa_mirna_coordination.ipynb`. S10D is enabled in the current notebook and uses real indexed BAMs or its checksum-validated BAM-derived source bundle; supply these inputs separately. Historical provenance notes may describe earlier disabled-panel versions.
+The six code-only notebooks were synchronized from ChronoTherapy commit `c43bb6c` on 7 October 2026. They include the manuscript-scope cleanup, current Figure 5 three-cohort implementation, and Figure 6/S16 heatmap revision. Project-name path defaults use `PDAC_Rhythmicity`; execution outputs and transient runtime metadata are omitted. The trimmed repository layout is retained, and no datasets or supplementary ZIPs are copied.
 
-For Figure 3 and Supplementary Figures 7–9, see [the Figure 3 execution guide](03_figure3_readme.md) and [the self-contained notebook](03_figure3_rhythmic_alternative_splicing.ipynb).
+Use each notebook's setup cells and embedded method descriptions for its input paths, parameters, and execution boundary. Figure 6E and S16J restrict expression to ZT0–24 before per-gene scaling; Figure 6E alone transposes the display. Figure 6A–C read the supplied soft-condition reporter table at `data/kronos/figure6_soft_examples/figure6_soft_reporters.tsv` by default, with `CHRONO_KRONOS_PATH` available as an override.
 
-For Figure 2 and Supplementary Figures 4–6, see [the Figure 2 execution guide](02_figure2_readme.md) and `02_figure2_cohort_clock_organization.ipynb`.
+For Figure 4 and S10–S13, open [the Figure 4 notebook](04_figure4_apa_mirna_coordination.ipynb). S10D uses real indexed BAMs or its checksum-validated BAM-derived source bundle; supply these inputs separately.
+
+For Figure 3 and S7–S9, open [the Figure 3 notebook](03_figure3_rhythmic_alternative_splicing.ipynb). Its full AS refit is the default; set `CHRONO_RECOMPUTE_AS=false` before launching the kernel to use the supplied processed-fit caches employed for the manuscript source-data package.
+
+For Figure 2 and S4–S6, open [the Figure 2 notebook](02_figure2_cohort_clock_organization.ipynb).
 
 ## Figure 1 and Supplementary Figures 1–3
 
@@ -93,4 +97,4 @@ The publication notebook preserves Figure 1D–J; S1 is mouse tumor, S2 mouse li
 and S3 the five-panel robustness figure. Existing notebooks, data, and figure exports
 are preserved.
 
-See `AGENTS.md` in this folder for the persistent publication layout and naming rules.
+Publication layout and naming conventions are defined in the notebook sources.
