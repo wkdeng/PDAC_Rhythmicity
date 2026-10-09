@@ -1,6 +1,6 @@
 # Publication notebooks
 
-The six code-only notebooks were synchronized from ChronoTherapy commit `c43bb6c` on 7 October 2026. They include the manuscript-scope cleanup, current Figure 5 three-cohort implementation, and Figure 6/S16 heatmap revision. Project-name path defaults use `PDAC_Rhythmicity`; execution outputs and transient runtime metadata are omitted. The trimmed repository layout is retained, and no datasets or supplementary ZIPs are copied.
+The six code-only notebooks were checked against ChronoTherapy commit `ec0ff4f` on 9 October 2026. Their source remains synchronized: the change since the previous sync (`c43bb6c`) only refreshes the cached Figure 1 preview after reassembling recreated A–C artwork with D–J. Execution outputs are omitted from this repository, so no notebook source change is needed. The notebooks include the manuscript-scope cleanup, current Figure 5 three-cohort implementation, and Figure 6/S16 heatmap revision. Project-name path defaults use `PDAC_Rhythmicity`; transient runtime metadata is omitted. The trimmed repository layout is retained, and no datasets, artwork, rendered figures or supplementary ZIPs are copied.
 
 Use each notebook's setup cells and embedded method descriptions for its input paths, parameters, and execution boundary. Figure 6E and S16J restrict expression to ZT0–24 before per-gene scaling; Figure 6E alone transposes the display. Figure 6A–C read the supplied soft-condition reporter table at `data/kronos/figure6_soft_examples/figure6_soft_reporters.tsv` by default, with `CHRONO_KRONOS_PATH` available as an override.
 
@@ -35,6 +35,13 @@ Paths are detected from the working directory or its parent. Set `CHRONO_PROJECT
 for another repository location. `CHRONO_BENCHMARK_INPUT_DIR` can point to an alternate
 benchmark input directory; `CHRONO_BENCHMARK_CACHE_DIR` can point to the legacy cache.
 The notebook contains no personal macOS paths.
+
+The complete Figure 1 assembly also requires the separately supplied A–C artwork at
+`data/figures/publication/fig01_chiral_benchmark/figure1/Figure1A_C.pdf`, or a path set
+with `CHRONO_FIGURE1_ABC_SOURCE`. Provide the current recreated artwork when regenerating
+the figure. The embedded assembler uses Python with `pypdf`, `pdfplumber`, Pillow and
+`reportlab`, plus Poppler's `pdftoppm` on `PATH`. Set `CHRONO_ASSEMBLY_PYTHON` to select
+the Python interpreter.
 
 Required processed inputs under `data/benchmarking/`:
 
@@ -80,10 +87,13 @@ and the save helper are defined once in setup. Nominal sizes use 52.5 mm modules
 the R PDF device rounds page dimensions to whole PostScript points (less than
 0.36 mm difference).
 
-Figure 1 uses two rows: D–G on the first; H–J on the second. H and I each occupy
+The Figure 1 D–J block uses two rows: D–G on the first; H–J on the second. H and I each occupy
 52.5 × 69.825 mm, and J occupies 105 × 69.825 mm, with a 1:1:2
 width ratio. The H–J row is 33% taller than one module by explicit request; D–G
-remain 52.5 mm tall. The assembled figure is nominally 210 × 122.325 mm. Figure 1 titles are reduced by
+remain 52.5 mm tall. The D–J block is nominally 210 × 122.325 mm. The complete A–J
+assembly places the supplied A–C artwork above this block at matching width, trims
+its trailing blank space and adds a 2 mm gap; its total height depends on the artwork.
+Figure 1 titles are reduced by
 1 pt (panel titles 8 pt, facet titles 7 pt), and annotations/subtitles are black
 and 6 pt by explicit request. Panel J numbers have transparent backgrounds and
 automatically use black or white text for contrast against each cell. Other text roles and supplementary fonts are unchanged.
