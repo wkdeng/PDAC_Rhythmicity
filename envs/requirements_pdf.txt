@@ -1,0 +1,4 @@
+# Install into a local --system-site-packages venv; scientific packages remain inherited.
+pypdf
+pdfplumber
+reportlab

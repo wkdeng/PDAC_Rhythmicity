@@ -1,0 +1,29 @@
+patient_id	sample_id	flag_category	local_gdc_annotation_notes	published_curation_source	interpretation_caveat
+TCGA-2J-AABP	TCGA-2J-AABP-01A	uncertain_histology_or_specimen_identity	PAAD EPC had insufficient evidence to include this as an undifferentiated ductal adenocarcinoma	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-2L-AAQM	TCGA-2L-AAQM-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IJ	TCGA-3A-A9IJ-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IL	TCGA-3A-A9IL-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IN	TCGA-3A-A9IN-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IO	TCGA-3A-A9IO-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IR	TCGA-3A-A9IR-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IS	TCGA-3A-A9IS-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-3A-A9IV	TCGA-3A-A9IV-01A	neuroendocrine_neoplasm	This case is a neuroendocrine tumor and should not have been included in the PAAD study	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-F2-6880	TCGA-F2-6880-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal pancreas with atrophy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-F2-7273	TCGA-F2-7273-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is atrophic pancreas with a single focus of low-grade PanIN	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-F2-7276	TCGA-F2-7276-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is atrophic pancreas with a single focus of low-grade PanIN	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-FB-A7DR	TCGA-FB-A7DR-01A	likely_non_pancreatic_origin	the PAAD EPC states that this case likely did not arise in the pancreas (ampullary or duodenal)	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-FB-AAPP	TCGA-FB-AAPP-01A	ipmn_excluded_in_published_curation	Per the PAAD EPC, this tumor is a non-invasive IPMNs	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-H8-A6C1	TCGA-H8-A6C1-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is atrophic pancreas	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-HV-A7OP	TCGA-HV-A7OP-01A	ipmn_excluded_in_published_curation		https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	IPMN classification is from Peran 2018 Table 1; this case has no annotation in the local downloaded GDC metadata.
+TCGA-HZ-7289	TCGA-HZ-7289-01A	likely_non_pancreatic_origin	the PAAD EPC states that this case likely did not arise in the pancreas (ampullary)	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-HZ-7918	TCGA-HZ-7918-01A	acinar_cell_carcinoma	Per the PAAD EPC, this tumor is an acinar cell carcinoma	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-HZ-7920	TCGA-HZ-7920-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is atrophic pancreas	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-HZ-7923	TCGA-HZ-7923-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is atrophic pancreas	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-HZ-7924	TCGA-HZ-7924-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal ampula of Vater	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	Peran 2018 groups this as pseudonormal; the GDC note specifically identifies normal ampulla of Vater.
+TCGA-HZ-8638	TCGA-HZ-8638-01A	likely_non_pancreatic_origin	the PAAD EPC states that this case likely did not arise in the pancreas (ampullary)	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-IB-7654	TCGA-IB-7654-01A	prior_systemic_treatment_eligibility	systemic treatment given to the prior/other malignancy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	Prior treatment is an eligibility concern, not evidence of a non-PDAC histology. Consider separately for a treated-PDAC sensitivity analysis.
+TCGA-IB-AAUV	TCGA-IB-AAUV-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal pancreas with atrophy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-IB-AAUW	TCGA-IB-AAUW-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal pancreas with atrophy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-L1-A7W4	TCGA-L1-A7W4-01A	uncertain_histology_or_specimen_identity		https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	Peran 2018 Table 1 lists adjacent normal pancreas; Nicolle 2019 describes uncertain PDAC versus neuroendocrine histology and missing SNV data. Exclusion is supported; exact diagnosis is unresolved.
+TCGA-RL-AAAS	TCGA-RL-AAAS-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal pancreas with atrophy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	
+TCGA-US-A77J	TCGA-US-A77J-01A	non_tumor_or_very_low_tumor_content	Per the PAAD EPC, this tumor is normal pancreas with atrophy	https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/	

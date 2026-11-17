@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "archive_biocycle_root": "logs/rhythmic_summary/20261116_rhythmic_summary/superseded/duplicate_zt_column_bug/biocycle_analysis",
+  "historical_summary_root": "cellline_validation/1708_comprehensive_biocycle",
+  "historical_summary_sha256": {
+    "perline_metric_matrix.tsv": "a9b929ce927e5538bff9fe4c1db946439e51e77d0f52ce2256827479f7833e92",
+    "overall_alignment_to_cohort.tsv": "ff5d931c839ffe8f63f8fb1da8512ec9647f2339e78278fe07ef58aa91877056",
+    "driver_panel_with_metrics.tsv": "c79309c9993ea792565c15e5d92dbd6d22fc9e086ab12d39bcb90c3c5a430922"
+  },
+  "rna_lines_all_11": ["ASPC1_Dx", "PANC1_Dx", "MP2_Dx", "CAPAN1_Dx", "CAPAN1_Dexa", "CAPAN2_Dexa", "BXPC3_Dexa", "HS766T_Dexa", "PANC0327_Dexa", "PANC0813_Dexa", "PANC1005_Dexa"],
+  "retained_lines_10": ["ASPC1_Dx", "PANC1_Dx", "MP2_Dx", "CAPAN1_Dexa", "CAPAN2_Dexa", "BXPC3_Dexa", "HS766T_Dexa", "PANC0327_Dexa", "PANC0813_Dexa", "PANC1005_Dexa"],
+  "expected_rhythmic_counts": {"ASPC1_Dx": 835, "PANC1_Dx": 821, "MP2_Dx": 576, "CAPAN1_Dx": 1147, "CAPAN1_Dexa": 1576, "CAPAN2_Dexa": 324, "BXPC3_Dexa": 1643, "HS766T_Dexa": 2151, "PANC0327_Dexa": 1070, "PANC0813_Dexa": 1315, "PANC1005_Dexa": 3529},
+  "static_files": [
+    "cellline_validation/1708_comprehensive/perline_metric_matrix.tsv",
+    "cellline_validation/clock_coupled_genes.tsv",
+    "cellline_validation/biocycle_events/biocycle_se_all.csv",
+    "ref/rbp_rna_processing_links/rbp_catalog.tsv",
+    "ref/rbp_rna_processing_links/clip_supported_rbp_target_links_consensus.tsv"
+  ]
+}

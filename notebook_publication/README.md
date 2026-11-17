@@ -1,12 +1,27 @@
+# PDAC150 publication notebooks
+
+The six entry points are forked from the sibling PDAC_Rhythmicity repository.
+Run the preparation pipeline in the root README first. Figures 2–6 validate
+fresh PDAC150 RNA products; Figure 5 also requires fresh event bridge products.
+The 178-case numerical results and 163-case clinical-code selection are not
+acceptance targets for this fork. The original notes below describe inherited
+figure layout and external input contracts, not a completed 150-case run.
+
 # Publication notebooks
 
-The six code-only notebooks were checked against ChronoTherapy commit `ec0ff4f` on 9 October 2026. Their source remains synchronized: the change since the previous sync (`c43bb6c`) only refreshes the cached Figure 1 preview after reassembling recreated A–C artwork with D–J. Execution outputs are omitted from this repository, so no notebook source change is needed. The notebooks include the manuscript-scope cleanup, current Figure 5 three-cohort implementation, and Figure 6/S16 heatmap revision. Project-name path defaults use `PDAC_Rhythmicity`; transient runtime metadata is omitted. The trimmed repository layout is retained, and no datasets, artwork, rendered figures or supplementary ZIPs are copied.
+The inherited code-only baseline was checked against ChronoTherapy commit
+`ec0ff4f` on 9 October 2026. This fork adds the TCGA150 manifest, fresh fitting,
+cohort/provenance helpers and coherent figure inputs; its source intentionally
+differs from that baseline. Committed notebook outputs are omitted. Executed
+copies, generated data and figures belong to this fork's ignored `data/` tree.
+Figure 6 defaults to the user-selected labeled historical input bundle, while
+its S16 patient comparison uses the same TCGA150 manifest as Figures 2–5.
 
 Use each notebook's setup cells and embedded method descriptions for its input paths, parameters, and execution boundary. Figure 6E and S16J restrict expression to ZT0–24 before per-gene scaling; Figure 6E alone transposes the display. Figure 6A–C read the supplied soft-condition reporter table at `data/kronos/figure6_soft_examples/figure6_soft_reporters.tsv` by default, with `CHRONO_KRONOS_PATH` available as an override.
 
 For Figure 4 and S10–S13, open [the Figure 4 notebook](04_figure4_apa_mirna_coordination.ipynb). S10D uses real indexed BAMs or its checksum-validated BAM-derived source bundle; supply these inputs separately.
 
-For Figure 3 and S7–S9, open [the Figure 3 notebook](03_figure3_rhythmic_alternative_splicing.ipynb). Its full AS refit is the default; set `CHRONO_RECOMPUTE_AS=false` before launching the kernel to use the supplied processed-fit caches employed for the manuscript source-data package.
+For Figure 3 and S7–S9, open [the Figure 3 notebook](03_figure3_rhythmic_alternative_splicing.ipynb). This fork requires the fresh AS refit; `CHRONO_RECOMPUTE_AS=false` is rejected. Only the explicitly labeled legacy coverage illustration uses the authorized original bundle.
 
 For Figure 2 and S4–S6, open [the Figure 2 notebook](02_figure2_cohort_clock_organization.ipynb).
 

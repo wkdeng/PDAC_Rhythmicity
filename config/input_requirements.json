@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "description": "Original quantification and static-reference inputs permitted in a PDAC150 reproduction checkout. Cohort-derived phases, normalized matrices, fits, calls, enrichments, comparisons, and publication outputs are deliberately excluded.",
+  "items": [
+    {
+      "name": "Figure 1 cohort-independent benchmark inputs",
+      "patterns": [
+        "benchmarking/Testing_Tumor_Mouse_raw_counts.csv",
+        "benchmarking/Testing_Tumor_Mouse_sample_info.csv",
+        "benchmarking/Testing_Tumor_Cell_raw_counts.csv",
+        "benchmarking/Testing_Tumor_Cell_sample_info.csv",
+        "benchmarking/Testing_Tumor_PDO_raw_TPM.txt",
+        "benchmarking/Testing_Tumor_PDO_sample_info.csv",
+        "benchmarking/mouse_liver/*.txt",
+        "benchmarking/Training_Normal_WB_raw_TPM.txt",
+        "benchmarking/Training_Normal_WB_sample_info.csv"
+      ],
+      "required": true
+    },
+    {
+      "name": "Figure 1 validated prediction caches",
+      "patterns": [
+        "benchmarking/1.6.3_chiral/chiral_1_6_3_predictions.csv",
+        "benchmarking/1.6.3_chiral/chiral_1_6_3_scored_predictions.csv",
+        "benchmarking/1.6.3_chiral/chiral_1_6_3_summary.csv",
+        "benchmarking/1.6.3_chiral/point5_window_stress_test/point5_chiral_window_stress_test_predictions.csv"
+      ],
+      "required": true
+    },
+    {
+      "name": "Figure 1 fixed supplied artwork",
+      "patterns": [
+        "figures/publication/fig01_chiral_benchmark/figure1/Figure1A_C.pdf"
+      ],
+      "required": true
+    },
+    {
+      "name": "GEO Kallisto quantifications",
+      "patterns": [
+        "GEO_Batch1/*/abundance.tsv",
+        "GEO_Batch1/*/run_info.json"
+      ],
+      "required": true
+    },
+    {
+      "name": "GTEx raw counts and metadata",
+      "patterns": [
+        "GTEx/gene_reads_v10_pancreas.gct",
+        "GTEx/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_reads.gct",
+        "GTEx/MetaData/*"
+      ],
+      "required": true
+    },
+    {
+      "name": "rMATS event quantifications",
+      "patterns": [
+        "AS/{TCGA,CPTAC,GTEx,HCMI,GEO}/all_samples.txt",
+        "AS/{TCGA,CPTAC,GTEx,HCMI,GEO}/post/{fromGTF.*,*.MATS.JC.txt,*.MATS.JCEC.txt,*.raw.input.*,individualCounts.*,summary.txt,post_completed.txt}"
+      ],
+      "required": true
+    },
+    {
+      "name": "per-sample DaPars prediction tables",
+      "patterns": [
+        "polyAPA/{TCGA,CPTAC,GTEx}/results/*/*_result_All_Prediction_Results.txt"
+      ],
+      "required": true
+    },
+    {
+      "name": "miRNA quantifications and target relationships",
+      "patterns": [
+        "miRNA/TCGA/*.tsv",
+        "miRNA/CPTAC-3_Tumor/*.tsv",
+        "miRNA/CPTAC-3_Tumor/raw/**/*.mirnaseq.mirnas.quantification.txt",
+        "miRNA/GTEx/raw/*",
+        "miRNA/targets/*"
+      ],
+      "required": true
+    },
+    {
+      "name": "static genomic annotations",
+      "patterns": [
+        "Ref/gencode.v43*.gtf",
+        "Ref/gencode.v49*.gtf",
+        "Ref/t2g.txt",
+        "Ref/transcript_gene_mapping.txt",
+        "Ref/enst_to_gene_name.tsv",
+        "Ref/hg38_extracted_3UTR.bed",
+        "reference/gencode_gene_coordinates.tsv",
+        "reference/ensembl_gene_coordinates.tsv"
+      ],
+      "required": true
+    },
+    {
+      "name": "static regulatory and enrichment relationships",
+      "patterns": [
+        "ChIP_Atlas/*.bed",
+        "chip_background_sensitivity/assessed_promoter_peak_counts.tsv",
+        "chip_background_sensitivity/eligible_gene_membership.tsv",
+        "enrichment/chip_atlas_enrichment/peak_gene_matrix.txt",
+        "PPI/BIOGRID-ORGANISM-Homo_sapiens-5.0.253.tab3.txt",
+        "enrichment/ppi_enrichment/clock_gene_ppi_partners.txt",
+        "ppi_panel_l_background_comparison/background_symbols.tsv",
+        "ppi_panel_l_background_comparison/partner_symbols.tsv",
+        "Ref/clip_rbp/POSTAR3_human_hg38.txt.gz",
+        "Ref/rbp_catalog_v1.tsv",
+        "Ref/Reactome_anno_HS.txt",
+        "reference/TCGA/clinical.tsv",
+        "enrichment/human_info.txt",
+        "enrichment/goa_human.gpa",
+        "enrichment/go_name.txt"
+      ],
+      "required": false
+    },
+    {
+      "name": "Figure 5 reviewed CLIP consensus snapshot",
+      "patterns": [
+        "publication/fig05_rbp_processing/clip_supported_rbp_target_links_consensus.tsv",
+        "publication/fig05_rbp_processing/clip_consensus_filtering_manifest.tsv"
+      ],
+      "required": false
+    },
+    {
+      "name": "restricted GTEx sensitivity inputs",
+      "patterns": [
+        "gtex_chiral_sensitivity_supplement/harmonic_regression_all_genes.tsv",
+        "gtex_chiral_sensitivity_supplement/rhythmic_genes.tsv",
+        "gtex_chiral_sensitivity_supplement/chiral_phase_estimates.tsv"
+      ],
+      "required": false
+    },
+    {
+      "name": "GO annotation memberships for fresh pathway refits",
+      "patterns": [
+        "enrichment/human_info.txt",
+        "enrichment/go_name.txt",
+        "enrichment/goa_human.gpa"
+      ],
+      "required": true
+    },
+    {
+      "name": "Figure 6 independent reporter measurements and TCGA clinical annotations",
+      "patterns": [
+        "kronos/figure6_soft_examples/figure6_soft_reporters.tsv",
+        "reference/TCGA/clinical.tsv"
+      ],
+      "required": true
+    },
+    {
+      "name": "Figure 5 static CLIP relationships at the inherited loader path",
+      "patterns": [
+        "rbp_rna_processing_links/clip_supported_rbp_target_links_consensus.tsv"
+      ],
+      "required": true
+    },
+    {
+      "name": "User-authorized legacy SLK coverage illustration",
+      "source_prefix": "publication/fig03_rhythmic_alternative_splicing",
+      "destination_prefix": "ref/legacy_coverage/fig03",
+      "patterns": [
+        "publication/fig03_rhythmic_alternative_splicing/Figure3E_SLK_bam_provenance.json",
+        "publication/fig03_rhythmic_alternative_splicing/Figure3E_SLK_bam_*.tsv"
+      ],
+      "required": true
+    },
+    {
+      "name": "User-authorized legacy TMEM183A coverage illustration",
+      "source_prefix": "publication/fig04_apa_mirna_coordination",
+      "destination_prefix": "ref/legacy_coverage/fig04",
+      "patterns": [
+        "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_source_provenance.json",
+        "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_coverage_manifest.tsv",
+        "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_per_base_coverage.tsv",
+        "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_gene_model.tsv",
+        "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_selected_samples.tsv"
+      ],
+      "required": true
+    },
+    {
+      "name": "Independent CPTAC and GTEx per-sample TPM quantifications",
+      "patterns": [
+        "Merged/Group_TPM_CPTAC-3_Tumor.csv",
+        "Merged/Group_TPM_GTEx_Normal.csv"
+      ],
+      "required": true
+    },
+    {
+      "name": "Reference gene intervals used by the core-clock figure",
+      "patterns": [
+        "Ref/genes.bed"
+      ],
+      "required": true
+    }
+  ],
+  "upstream_rna_requirements": [
+    "Merged/GTEx_TCGA_GEO_merged_expression.csv",
+    "Merged/GTEx_TCGA_GEO_merged_meta.csv",
+    "Merged/GTEx_TCGA_merged_expression.csv",
+    "Merged/GTEx_TCGA_merged_meta.csv",
+    "Merged/Group_TPM_TCGA-PAAD_Tumor.csv",
+    "Ref/t2g.txt"
+  ],
+  "external_requirements": [
+    {
+      "name": "CircadianMultiOmics Figure 6 processed inputs",
+      "env_var": "CHRONO_CELLLINE_DATA_DIR",
+      "default_path": "../CircadianMultiOmics/data",
+      "required": true,
+      "required_paths": [
+        "cellline_validation/1708_comprehensive_biocycle",
+        "cellline_validation/1708_comprehensive",
+        "cellline_validation/biocycle_events",
+        "biocycle_analysis/inputs",
+        "ref/rbp_rna_processing_links/rbp_catalog.tsv"
+      ],
+      "note": "Not copied or linked: Figure 6 explicitly consumes external cell-line BioCycle, harmonic, event, and time-course inputs."
+    },
+    {
+      "name": "Figure 3 SLK coverage",
+      "default_path": "data/figure3_slk_bam",
+      "required": false,
+      "alternatives": [
+        [
+          "Figure3E_SLK_bam_provenance.json",
+          "Figure3E_SLK_bam_coverage.tsv",
+          "Figure3E_SLK_bam_junctions.tsv",
+          "Figure3E_SLK_bam_samples.tsv"
+        ]
+      ],
+      "note": "BAM specimen IDs are chosen dynamically after the curated AS refit. Supply their indexed BAMs via CHRONO_SLK_BAM_DIR, or a bundle matching new specimen IDs/phases/PSI. A parent bundle is not automatically compatible. The user authorized reuse of the labeled legacy coverage illustrations; fresh BAMs are optional for PDAC150_LEGACY_COVERAGE=false.",
+      "env_var": "CHRONO_SLK_BAM_DIR",
+      "accept_indexed_bams": true,
+      "bundle_paths": [
+        "data/publication/fig03_rhythmic_alternative_splicing"
+      ]
+    },
+    {
+      "name": "Figure 4 TMEM183A coverage",
+      "default_path": "data/figureS10D_bams",
+      "required": false,
+      "alternatives": [
+        [
+          "S10D_TMEM183A_source_provenance.json",
+          "S10D_TMEM183A_per_base_coverage.tsv",
+          "S10D_TMEM183A_coverage_manifest.tsv"
+        ]
+      ],
+      "note": "Selected representatives are dynamic after the curated APA refit. Supply indexed BAMs or a bundle matching the new representatives/phases/PDUI. Fixed parent sample IDs are not acceptance targets. The user authorized reuse of the labeled legacy coverage illustrations; fresh BAMs are optional for PDAC150_LEGACY_COVERAGE=false.",
+      "env_var": "CHRONO_TMEM183A_BAM_DIR",
+      "accept_indexed_bams": true,
+      "bundle_paths": [
+        "data/publication/fig04_apa_mirna_coordination"
+      ]
+    }
+  ],
+  "forbidden_destination_prefixes": [
+    "Merged",
+    "AS/TCGA/rhythmic_results",
+    "AS/CPTAC/rhythmic_results",
+    "AS/GTEx/rhythmic_results",
+    "AS/HCMI/rhythmic_results",
+    "AS/GEO/rhythmic_results",
+    "AS/TCGA/filtered_events",
+    "AS/CPTAC/filtered_events",
+    "AS/GTEx/filtered_events",
+    "AS/HCMI/filtered_events",
+    "AS/GEO/filtered_events",
+    "polyAPA/TCGA/filtered_apa",
+    "polyAPA/CPTAC/filtered_apa",
+    "polyAPA/GTEx/filtered_apa",
+    "polyAPA/TCGA/rhythmic_results",
+    "polyAPA/CPTAC/rhythmic_results",
+    "polyAPA/GTEx/rhythmic_results",
+    "polyAPA/comparison",
+    "miRNA/rhythmic_results",
+    "publication",
+    "figures",
+    "benchmarking"
+  ],
+  "allowed_destination_paths": [
+    "benchmarking",
+    "figures/publication/fig01_chiral_benchmark/figure1/Figure1A_C.pdf",
+    "publication/fig05_rbp_processing/clip_supported_rbp_target_links_consensus.tsv",
+    "publication/fig05_rbp_processing/clip_consensus_filtering_manifest.tsv",
+    "Merged/Group_TPM_CPTAC-3_Tumor.csv",
+    "Merged/Group_TPM_GTEx_Normal.csv"
+  ],
+  "historical_cellline_input_contract": {
+    "config": "config/cellline_historical_inputs.json",
+    "preparation": "scripts/prepare_pdac150_historical_cellline.py",
+    "policy": "User-selected historical Figure6 inputs are pinned separately; its generator verifies all source hashes and frozen summary counts before plotting."
+  }
+}

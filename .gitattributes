@@ -1,0 +1,2 @@
+# TSV manifests preserve terminal separators for intentionally blank final fields.
+config/*.tsv whitespace=-trailing-space

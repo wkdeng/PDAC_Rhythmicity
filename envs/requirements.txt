@@ -1,0 +1,17 @@
+# Python side of the existing Jupyter environment; R packages are listed below.
+numpy
+pandas
+scipy
+matplotlib
+statsmodels
+scikit-learn
+openpyxl
+nbformat
+nbclient
+jupyter-client
+ipykernel
+pysam
+pypdf
+pdfplumber
+Pillow
+reportlab

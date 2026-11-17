@@ -1,0 +1,52 @@
+{
+  "project": "PDAC_Rhythmicity_150",
+  "created_date": "2026-11-16",
+  "source_repository": "https://github.com/wkdeng/PDAC_Rhythmicity.git",
+  "source_revision": "6775ecf8cb8d99fffb805ec45b7ba7ae32c14e1b",
+  "manifest_definition": "Exact current 178 publication specimens minus the 28 flagged specimen IDs intersected from Peran et al. 2018 Table 1. L1-A7W4 and treatment exclusion caveats retained.",
+  "n_original": 178,
+  "n_excluded": 28,
+  "n_retained": 150,
+  "sources": [
+    {
+      "title": "Peran et al. 2018, Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13652106/"
+    },
+    {
+      "title": "Nicolle et al. 2019, section 2.2",
+      "url": "https://www.mdpi.com/2072-6694/11/1/126"
+    },
+    {
+      "title": "TCGA Research Network 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5964983/"
+    }
+  ],
+  "manifest_sha256": "b018db8abbabbd1f31e722cd58c789bdb409e4626dbee7194bb2c483ef7260e1",
+  "exclusions_sha256": "99fb8f70622f122281209368144b978bfc1cee2608bbd9ed8d85e6da029aef34",
+  "limitations": [
+    "Whitelist reconstructed from published exclusions; original TCGA Table S1 whitelist not independently downloaded.",
+    "Treatment eligibility is distinct from histology.",
+    "No inferred phase from the original 178-sample analysis is an admissible TCGA150 result."
+  ],
+  "legacy_coverage_policy": {
+    "authorized_by_user": true,
+    "instruction": "the old set can be used",
+    "scope": [
+      "Figure3E SLK coverage illustration",
+      "FigureS10D TMEM183A coverage illustration"
+    ],
+    "statistics": "All phase inference and cohort-wide tests use the locked150; illustrative coverage bundles retain old phases/specimens and are labeled legacy.",
+    "known_excluded_illustrative_specimens": [
+      "TCGA-FB-A7DR-01A",
+      "TCGA-IB-AAUW-01A"
+    ]
+  },
+  "cellline_policy": {
+    "default": "labeled historical reproduction, matching frozen summaries and archived RNA calls/inputs",
+    "user_instruction": "Preserve labeled historical results",
+    "known_issue": "Archived RNA is marked superseded/duplicate_zt_column_bug; every historical figure visibly discloses this.",
+    "tcga_comparison": "Figure S16 still uses the locked 150-case manifest.",
+    "corrected_option": "Corrected current BioCycle RNA with regenerated summaries remains opt-in, separately from the historical outputs.",
+    "as_apa": "Separately dated precomputed BioCycle snapshots, not jointly refitted."
+  }
+}
