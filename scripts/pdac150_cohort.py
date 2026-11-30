@@ -31,6 +31,24 @@ def sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
+def _manifest_hash_matches(root: str | Path, expected: object) -> bool:
+    """Accept an exact manifest hash or its lossless LF/CRLF counterpart only."""
+    if not isinstance(expected, str):
+        return False
+    payload = (Path(root) / MANIFEST).read_bytes()
+    if hashlib.sha256(payload).hexdigest() == expected:
+        return True
+    # Do not erase whitespace or reorder records: only a complete CRLF <-> LF
+    # conversion is equivalent. A bare carriage return cannot be newline-normalized.
+    if b"\r" in payload and b"\r\n" not in payload:
+        return False
+    canonical = payload.replace(b"\r\n", b"\n")
+    if b"\r" in canonical:
+        return False
+    alternate = canonical.replace(b"\n", b"\r\n")
+    return hashlib.sha256(canonical).hexdigest() == expected or hashlib.sha256(alternate).hexdigest() == expected
+
+
 def cohort(root: str | Path) -> list[dict[str, str]]:
     root = Path(root)
     with (root / MANIFEST).open() as handle:
@@ -92,7 +110,7 @@ def _verify_proof(root: Path, data: Path, kind: str) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"Missing fresh PDAC150 {kind} provenance: {path}. Run the preparation stages first.")
     proof = json.loads(path.read_text())
-    if proof.get("manifest_sha256") != sha256(root / MANIFEST):
+    if not _manifest_hash_matches(root, proof.get("manifest_sha256")):
         raise ValueError(f"{kind}: products belong to a different cohort manifest")
     products = proof.get("products")
     if not isinstance(products, dict) or not products:

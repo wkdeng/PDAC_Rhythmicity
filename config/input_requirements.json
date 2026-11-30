@@ -78,6 +78,14 @@
       "required": true
     },
     {
+      "name": "Figure S13F indexed GRCh38 reference",
+      "patterns": [
+        "Ref/GRCh38.primary_assembly.genome.fa",
+        "Ref/GRCh38.primary_assembly.genome.fa.fai"
+      ],
+      "required": false
+    },
+    {
       "name": "static genomic annotations",
       "patterns": [
         "Ref/gencode.v43*.gtf",
@@ -156,17 +164,34 @@
     {
       "name": "User-authorized legacy SLK coverage illustration",
       "source_prefix": "publication/fig03_rhythmic_alternative_splicing",
-      "destination_prefix": "ref/legacy_coverage/fig03",
+      "destination_prefix": "ref/coverage/fig03_slk_historical",
       "patterns": [
         "publication/fig03_rhythmic_alternative_splicing/Figure3E_SLK_bam_provenance.json",
         "publication/fig03_rhythmic_alternative_splicing/Figure3E_SLK_bam_*.tsv"
       ],
-      "required": true
+      "required": false
+    },
+    {
+      "name": "Validated EPB41 Figure 3 BAM-derived coverage bundle",
+      "source_prefix": "pdac150_splicing_example/bam",
+      "destination_prefix": "ref/coverage/fig03_epb41",
+      "patterns": [
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_provenance.json",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_coverage.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_junctions.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_qc.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_exons.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_samples.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_alignment_diagnostics.tsv",
+        "pdac150_splicing_example/bam/Figure3E_EPB41_bam_junctions_broad_filter.tsv",
+        "pdac150_splicing_example/bam/indexes/*.bam.bai"
+      ],
+      "required": false
     },
     {
       "name": "User-authorized legacy TMEM183A coverage illustration",
       "source_prefix": "publication/fig04_apa_mirna_coordination",
-      "destination_prefix": "ref/legacy_coverage/fig04",
+      "destination_prefix": "ref/coverage/s10d_tmem183a_historical",
       "patterns": [
         "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_source_provenance.json",
         "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_coverage_manifest.tsv",
@@ -174,7 +199,21 @@
         "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_gene_model.tsv",
         "publication/fig04_apa_mirna_coordination/S10D_TMEM183A_selected_samples.tsv"
       ],
-      "required": true
+      "required": false
+    },
+    {
+      "name": "Validated SPIDR S10D BAM-derived coverage bundle",
+      "source_prefix": "pdac150_s10d_spidr/bam",
+      "destination_prefix": "ref/coverage/s10d_spidr",
+      "patterns": [
+        "pdac150_s10d_spidr/bam/S10D_SPIDR_source_provenance.json",
+        "pdac150_s10d_spidr/bam/S10D_SPIDR_coverage_manifest.tsv",
+        "pdac150_s10d_spidr/bam/S10D_SPIDR_per_base_coverage.tsv",
+        "pdac150_s10d_spidr/bam/S10D_SPIDR_gene_model.tsv",
+        "pdac150_s10d_spidr/bam/S10D_SPIDR_per_case_qc.tsv",
+        "pdac150_s10d_spidr/bam/indexes/*.bam.bai"
+      ],
+      "required": false
     },
     {
       "name": "Independent CPTAC and GTEx per-sample TPM quantifications",
@@ -216,40 +255,46 @@
       "note": "Not copied or linked: Figure 6 explicitly consumes external cell-line BioCycle, harmonic, event, and time-course inputs."
     },
     {
-      "name": "Figure 3 SLK coverage",
-      "default_path": "data/figure3_slk_bam",
+      "name": "Figure 3 EPB41 coverage",
+      "default_path": "data/ref/coverage/fig03_epb41",
       "required": false,
       "alternatives": [
         [
-          "Figure3E_SLK_bam_provenance.json",
-          "Figure3E_SLK_bam_coverage.tsv",
-          "Figure3E_SLK_bam_junctions.tsv",
-          "Figure3E_SLK_bam_samples.tsv"
+          "Figure3E_EPB41_bam_provenance.json",
+          "Figure3E_EPB41_bam_coverage.tsv",
+          "Figure3E_EPB41_bam_junctions.tsv",
+          "Figure3E_EPB41_bam_qc.tsv",
+          "Figure3E_EPB41_bam_exons.tsv",
+          "Figure3E_EPB41_bam_samples.tsv",
+          "Figure3E_EPB41_bam_alignment_diagnostics.tsv",
+          "Figure3E_EPB41_bam_junctions_broad_filter.tsv"
         ]
       ],
-      "note": "BAM specimen IDs are chosen dynamically after the curated AS refit. Supply their indexed BAMs via CHRONO_SLK_BAM_DIR, or a bundle matching new specimen IDs/phases/PSI. A parent bundle is not automatically compatible. The user authorized reuse of the labeled legacy coverage illustrations; fresh BAMs are optional for PDAC150_LEGACY_COVERAGE=false.",
-      "env_var": "CHRONO_SLK_BAM_DIR",
+      "note": "Event 72967 (EPB41) representatives are selected from the fresh TCGA150 SE fit. Supply a checksum-validated portable bundle at data/ref/coverage/fig03_epb41, or indexed BAMs via CHRONO_EPB41_BAM_DIR. The portable bundle must match the current representatives, phases, PSI, and rMATS junction counts; it is optional when indexed BAMs are available.",
+      "env_var": "CHRONO_EPB41_BAM_DIR",
       "accept_indexed_bams": true,
       "bundle_paths": [
-        "data/publication/fig03_rhythmic_alternative_splicing"
+        "data/ref/coverage/fig03_epb41"
       ]
     },
     {
-      "name": "Figure 4 TMEM183A coverage",
-      "default_path": "data/figureS10D_bams",
+      "name": "Figure 4 SPIDR coverage",
+      "default_path": "data/ref/coverage/s10d_spidr",
       "required": false,
       "alternatives": [
         [
-          "S10D_TMEM183A_source_provenance.json",
-          "S10D_TMEM183A_per_base_coverage.tsv",
-          "S10D_TMEM183A_coverage_manifest.tsv"
+          "S10D_SPIDR_source_provenance.json",
+          "S10D_SPIDR_coverage_manifest.tsv",
+          "S10D_SPIDR_per_base_coverage.tsv",
+          "S10D_SPIDR_gene_model.tsv",
+          "S10D_SPIDR_per_case_qc.tsv"
         ]
       ],
-      "note": "Selected representatives are dynamic after the curated APA refit. Supply indexed BAMs or a bundle matching the new representatives/phases/PDUI. Fixed parent sample IDs are not acceptance targets. The user authorized reuse of the labeled legacy coverage illustrations; fresh BAMs are optional for PDAC150_LEGACY_COVERAGE=false.",
-      "env_var": "CHRONO_TMEM183A_BAM_DIR",
+      "note": "SPIDR representatives are selected from the fresh TCGA150 APA refit. Supply a checksum-validated portable bundle at data/ref/coverage/s10d_spidr, or matching indexed BAMs via CHRONO_SPIDR_BAM_DIR. The portable bundle must match the current representatives, phases, PDUI, site coordinates, and coverage contract; it is optional when indexed BAMs are available.",
+      "env_var": "CHRONO_SPIDR_BAM_DIR",
       "accept_indexed_bams": true,
       "bundle_paths": [
-        "data/publication/fig04_apa_mirna_coordination"
+        "data/ref/coverage/s10d_spidr"
       ]
     }
   ],

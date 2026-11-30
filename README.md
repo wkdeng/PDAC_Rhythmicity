@@ -96,6 +96,11 @@ stage for the latest invocation; `run_status_<run_id>.json` preserves each
 invocation when running figures separately. A complete run is recorded only
 after all requested stages succeed.
 
+The original preparation proofs retain their raw manifest hashes. Verification
+also recognizes the byte-identical manifest with only LF versus CRLF line
+endings converted; it does not normalize content, whitespace, row order, or
+product hashes.
+
 ## Inputs and execution limits
 
 This fork inherits a code-only repository. Sequencing alignments, reference
@@ -103,16 +108,36 @@ resources, benchmark artwork/caches, coverage source bundles, and external
 cell-line inputs are supplied separately. Original quantification outputs
 permit a cohort refit without realigning reads. They do not establish a
 complete FASTQ-to-figure provenance chain. BAM-dependent panels require
-indexed BAMs or the original notebooks' validated source-bundle contracts.
-The user authorized the old SLK and TMEM183A coverage examples. Their original
-checksum-validated bundles are staged under `data/ref/legacy_coverage/` and
-explicitly labeled as legacy illustrations with original phases. FB-A7DR and
-IB-AAUW appear only in those illustrations and remain excluded from every
-150-case statistical analysis. Set `PDAC150_LEGACY_COVERAGE=false` to require
-new coverage for the newly selected representatives instead.
-The original SLK event fails the curated cohort's fixed variance cutoff
-(0.0366 versus 0.05); Figure 3D reports no qualifying fit and exports its
-eligibility QC. Figure 3E remains the separately labeled legacy illustration.
+indexed BAMs or validated, portable BAM-derived source bundles. Figure 3 uses
+the current EPB41 skipped-exon event 72967: its four illustrative specimens
+are selected from the fresh TCGA150 fit by a fit-prioritized minimax rule and
+are recorded in `EPB41_representatives.tsv`. The checksum-verified bundle lives
+at `data/ref/coverage/fig03_epb41`; it contains the four selected specimen
+IDs, per-base coverage, junction counts, QC, exon coordinates, alignment
+diagnostics, and broad-filter junction audit (seven hash-verified tables),
+plus project-owned `.bam.bai` sidecars. It is rechecked against the freshly
+selected representatives before rendering, including phase and PSI agreement
+and all 12 BAM/rMATS junction-count matches. The source reads are 48 nt; the
+rMATS PSI reconstruction uses the event's effective inclusion/skipping
+lengths of 98/49 nt, so the read length is not substituted into that ratio.
+The coverage parser accepts the documented M/N CIGAR structure, preserving
+the portable audit tables rather than importing any ChronoTherapy figure table
+or fit cache at runtime. Alternatively, provide the four indexed BAMs through
+`CHRONO_EPB41_BAM_DIR` (default discovery is `~/Downloads`). Staged portable
+indexes are reused from `data/ref/coverage/fig03_epb41/indexes/`; indexes made
+from directly supplied BAMs are written under the Figure 3 table directory at
+`bam_indexes/`.
+
+The old SLK bundle is optional historical input only, is staged only under
+`data/ref/coverage/fig03_slk_historical/`, and is not used by the current
+Figure 3. Figure S10D now uses the fresh TCGA150 SPIDR coverage example;
+provide its checksum-validated portable bundle at
+`data/ref/coverage/s10d_spidr` or matching indexed BAMs through
+`CHRONO_SPIDR_BAM_DIR`. The old TMEM183A material is optional historical input
+only and, when staged, is isolated at
+`data/ref/coverage/s10d_tmem183a_historical/`. FB-A7DR and IB-AAUW appear
+only in labeled legacy illustrations and remain excluded from every 150-case
+statistical analysis.
 
 See `data/README.md`, `config/input_requirements.json`, and the setup cells for
 input contracts. The retained `pipeline/` is the original upstream sequencing

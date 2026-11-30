@@ -1,11 +1,15 @@
 import csv
 import json
+import hashlib
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.pdac150_cohort import RNA_PRODUCTS, cohort, validate_tcga_ids, verify_prepared_data, write_product_provenance
+from scripts.pdac150_cohort import (
+    MANIFEST, RNA_PRODUCTS, _manifest_hash_matches, cohort, validate_tcga_ids,
+    verify_prepared_data, write_product_provenance,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +77,28 @@ class CohortTests(unittest.TestCase):
         d = json.loads(proof.read_text()); d["new_run"] = True; proof.write_text(json.dumps(d))
         with self.assertRaisesRegex(ValueError, "current RNA"):
             verify_prepared_data(self.root, require_events=True)
+
+    def test_manifest_hash_accepts_only_lossless_lf_crlf_counterpart(self):
+        content = b"patient_id\tsample_id\nTCGA-AA-0001\tTCGA-AA-0001-01A\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / MANIFEST
+            path.parent.mkdir(parents=True)
+            path.write_bytes(content)
+            lf_hash = hashlib.sha256(content).hexdigest()
+            crlf = content.replace(b"\n", b"\r\n")
+            crlf_hash = hashlib.sha256(crlf).hexdigest()
+            self.assertTrue(_manifest_hash_matches(root, lf_hash))
+            self.assertTrue(_manifest_hash_matches(root, crlf_hash))
+            path.write_bytes(crlf)
+            self.assertTrue(_manifest_hash_matches(root, lf_hash))
+            self.assertTrue(_manifest_hash_matches(root, crlf_hash))
+            path.write_bytes(content.replace(b"0001", b"0002", 1))
+            self.assertFalse(_manifest_hash_matches(root, lf_hash))
+            self.assertFalse(_manifest_hash_matches(root, crlf_hash))
+            path.write_bytes(content.replace(b"\n", b" \n", 1))
+            self.assertFalse(_manifest_hash_matches(root, lf_hash))
+            self.assertFalse(_manifest_hash_matches(root, crlf_hash))
 
 
 if __name__ == "__main__":
