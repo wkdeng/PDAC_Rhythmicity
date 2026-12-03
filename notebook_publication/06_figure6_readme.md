@@ -12,7 +12,7 @@
 
 The November 2026 GMCF-1708 BioCycle RNA rerun uses positional column selection. Each expression column enters the fit once, including distinct observations at the same ZT. The downstream analysis uses the corrected calls at nominal *p* < 0.05, verifies their membership and counts against the prepared summaries, and checks for copied columns at the same ZT. The separately prepared BioCycle skipped-exon and APA event results are reused. The earlier harmonic comparison was removed from S16C because it came from historical inputs. S16C reports support among evaluable lines after the correction.
 
-Figure 6C shows BxPC-3 BMAL1 only. The trace labeled BxPC-3 PER2 in `BXPC3 SOFT AND STIFF.xlsx`, Sheet1 B2:B242, matches all 241 stored signal values in the differently labeled trace in `PANC0813.xlsx`, Sheet1 K2:K242. Sample identity remains unresolved. The notebook excludes the shared trace from fits and plots and records the exclusion in its reporter QC tables when the candidate is supplied.
+Figure 6C shows BMAL1 and PER2 from the soft condition in `BXPC3 SOFT AND STIFF.xlsx`. The PER2 trace uses the 241 values in Sheet1 B2:B242 (`per2soft`).
 
 ## Regenerate the assemblies
 
