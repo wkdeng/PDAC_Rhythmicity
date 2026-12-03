@@ -1,8 +1,8 @@
 # Publication notebooks
 
-The six code-only notebooks were checked against ChronoTherapy commit `ec0ff4f` on 9 October 2026. Their source remains synchronized: the change since the previous sync (`c43bb6c`) only refreshes the cached Figure 1 preview after reassembling recreated A–C artwork with D–J. Execution outputs are omitted from this repository, so no notebook source change is needed. The notebooks include the manuscript-scope cleanup, current Figure 5 three-cohort implementation, and Figure 6/S16 heatmap revision. Project-name path defaults use `PDAC_Rhythmicity`; transient runtime metadata is omitted. The trimmed repository layout is retained, and no datasets, artwork, rendered figures or supplementary ZIPs are copied.
+The publication notebooks are the entry points for the main and supplemental figures. Use each notebook’s setup cells for input paths and execution details.
 
-Use each notebook's setup cells and embedded method descriptions for its input paths, parameters, and execution boundary. Figure 6E and S16J restrict expression to ZT0–24 before per-gene scaling; Figure 6E alone transposes the display. Figure 6A–C read the supplied soft-condition reporter table at `data/kronos/figure6_soft_examples/figure6_soft_reporters.tsv` by default, with `CHRONO_KRONOS_PATH` available as an override.
+For Figure 6 and S16–S17, open the [Figure 6 guide](06_figure6_readme.md) for the corrected BioCycle input contract, replacement legends, and the regenerated assemblies.
 
 For Figure 4 and S10–S13, open [the Figure 4 notebook](04_figure4_apa_mirna_coordination.ipynb). S10D uses real indexed BAMs or its checksum-validated BAM-derived source bundle; supply these inputs separately.
 
